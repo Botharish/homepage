@@ -105,7 +105,15 @@ function run(root: HTMLElement, scroller: HTMLElement) {
         copy.style.pointerEvents=i===active?'auto':'none';
         if(i===active){copy.style.opacity='1';copy.style.filter='none';copy.style.transform='translateY('+(-chapter*8).toFixed(1)+'px)';}
       });
-      visuals.forEach((visual,i)=>{visual.hidden=active!==i+2;visual.style.transform='translateY('+(-chapter*10).toFixed(1)+'px) scale('+(1+chapter*.015).toFixed(4)+')';});
+      visuals.forEach((visual,i)=>{
+        visual.hidden=active!==i+2;
+        visual.style.transform='translateY('+(-chapter*10).toFixed(1)+'px) scale('+(1+chapter*.015).toFixed(4)+')';
+      });
+      all('.process-step').forEach((step,i)=>{
+        const k=eo(p(chapter,.02+i*.12,.18+i*.12));
+        step.style.opacity=k.toFixed(3);
+        step.style.transform='translateY('+((1-k)*12).toFixed(1)+'px)';
+      });
       glass.style.visibility=active===0?'visible':'hidden';
       $('intg').style.visibility=active===1?'visible':'hidden';
     }
