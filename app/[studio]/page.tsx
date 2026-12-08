@@ -1,0 +1,15 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+
+const content = {
+  podcasting: { tag: 'RILLIX / Podcasting', title: 'Your voice. A world worth listening to.', intro: 'From the first conversation to the final cut, RILLIX helps turn your perspective into a podcast people want to come back to.', cards: [['Shape the conversation', 'Develop your format, plan episodes and find the story at the heart of each conversation.'], ['Capture the moment', 'Bring your voice to life with a considered recording approach and clear creative direction.'], ['Make every episode travel', 'Audio editing, video episodes and social clips designed to carry your story beyond a single listen.']] },
+  'launch-video': { tag: 'RILLIX / Launch Video & Tech Media', title: 'Big ideas deserve a bigger entrance.', intro: 'Make your next release a moment. RILLIX turns products and technical ideas into clear, compelling stories for the screen.', cards: [['Find the hook', 'Clarify your message and build a concept that makes the value of your product easy to understand.'], ['Bring it to the screen', 'Launch films, product explainers and tech stories shaped through scripting, production and editing.'], ['Build for the release', 'Create a launch film and supporting cuts for your website, presentations and social channels.']] },
+  about: { tag: 'RILLIX / Our approach', title: 'The story comes first.', intro: 'RILLIX brings podcasting, launch video and tech media together around one idea: good creative work makes people feel something and understand more.', cards: [['Listen', 'Start with your audience, your ambitions and the idea you want to share.'], ['Create', 'Shape the concept, choose the format and develop a clear creative direction together.'], ['Refine', 'Review the details and prepare the final story for the places your audience spends time.']] }
+};
+export function generateStaticParams() { return Object.keys(content).map(studio => ({ studio })); }
+export default async function StudioPage({ params }: { params: Promise<{studio: string}> }) {
+ const {studio} = await params;
+ if (!(studio in content)) notFound();
+ const data = content[studio as keyof typeof content];
+ return <main className={`studio-page ${studio === 'launch-video' ? 'launch' : ''}`}><nav className="studio-nav" aria-label="Main navigation"><Link href="/">RILLIX</Link><Link href="/podcasting">Podcasting</Link><Link href="/launch-video">Launch Video & Tech Media</Link><Link href="/contact">Start a project ↗</Link></nav><p className="studio-kicker">{data.tag}</p><h1>{data.title}</h1><p className="studio-intro">{data.intro}</p><Link className="studio-button" href="/contact">Let’s create something ↗</Link><section className="studio-grid" aria-label="Our process">{data.cards.map(([title,copy],i)=><article className="studio-card" key={title}><span>0{i+1}</span><h2>{title}</h2><p>{copy}</p></article>)}</section><footer className="studio-footer"><span>RILLIX — Stories worth sharing.</span><Link href="/">Back to the studio ↗</Link></footer></main>
+}
