@@ -146,17 +146,21 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
   useEffect(() => {
     const el = box.current!, pg = page.current!;
     const fit = () => {
-      const z = Math.min(el.clientWidth / W, el.clientHeight / H) || 1;
-      const vh = el.clientHeight / z;
+      // The root contains the entire tall story, so its height is not the viewport.
+      // Reading it here would grow the page again on every ResizeObserver callback.
+      const viewportHeight = window.innerHeight || H;
+      const z = Math.min(el.clientWidth / W, viewportHeight / H) || 1;
+      const vh = viewportHeight / z;
       pg.style.zoom = String(z);
       pg.style.height = STORY / z + Math.max(vh, H) + "px";
       pg.style.setProperty("--st", Math.max(0, (vh - H) / 2) + "px");
     };
     const ro = new ResizeObserver(fit);
     ro.observe(el);
+    window.addEventListener('resize', fit);
     fit();
     const stop = run(el, document.scrollingElement || document.documentElement);
-    return () => { stop(); ro.disconnect(); };
+    return () => { stop(); ro.disconnect(); window.removeEventListener('resize', fit); };
   }, []);
 
   return (
